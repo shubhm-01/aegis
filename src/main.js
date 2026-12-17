@@ -5,6 +5,7 @@ import {deck33} from './deck33.js'
 import {invasion33} from './invasion33.js'
 import {gamepad32} from './gamepad32.js'
 import {makeOptions,readOptions} from './settings32.js'
+import {landscapePrompt} from './orientation.js'
 import {arcs} from './arc31.js'
 import {works} from './hydro30.js'
 import {mountExpand,mountView} from './sl/controls.js'
@@ -36,6 +37,7 @@ const V=T.Vector3,clamp=T.MathUtils.clamp,by=id=>document.getElementById(id)
 const damp=(a,b,k,dt)=>a+(b-a)*(1-Math.exp(-dt*k))
 const up=new V(0,1,0),down=new V(0,-1,0)
 const canvas=by('game')
+landscapePrompt()
 import {suits} from './suits.js'
 import {pilotActions} from './pilot-actions.js'
 async function launch(){
@@ -1277,12 +1279,16 @@ async function launch(){
    drawMeter(raw)
    if(!stepping&&mode==='play'&&model.video.adaptive&&!document.hidden){
      since+=Math.min(.1,raw);frameCount++
-     if(since>=1.6){
+     if(since>=1.2){
        lastfps=frameCount/since
        recovery=lastfps>=58?recovery+1:0
        const floor=Math.min(1,50/model.video.resolution)
-       if(lastfps<49&&scale>floor)scale=Math.max(floor,scale-(lastfps<31?.2:.1))
-       else if(recovery>=3&&scale<1){scale=Math.min(1,scale+.05);recovery=0}
+       if(lastfps<52&&scale>floor){
+         scale=Math.max(floor,scale-(lastfps<38?.16:.08))
+         recovery=0
+       }else if(recovery>=3&&scale<1){
+         scale=Math.min(1,scale+.025);recovery=0
+       }
        view.scale(scale)
        frameCount=since=0
      }

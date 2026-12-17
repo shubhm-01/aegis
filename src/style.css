@@ -301,3 +301,32 @@ body.overview #menu #inspect:active{cursor:grabbing}
 #milestones div{padding:9px 5px 11px;background:linear-gradient(90deg,#77e9ff var(--score),#294050 0) bottom/100% 2px no-repeat;font-size:14px;font-weight:600}
 #milestones .earned{color:#ffcb6b}
 #milestones small{font-size:12px;font-weight:400;color:#beccda;display:block;margin-top:3px}
+
+/* Keep phone play in a real landscape viewport instead of squeezing the cockpit. */
+#landscapeGate{
+ position:fixed;inset:0;z-index:10000;display:grid;place-items:center;
+ padding:max(22px,env(safe-area-inset-top)) max(22px,env(safe-area-inset-right)) max(22px,env(safe-area-inset-bottom)) max(22px,env(safe-area-inset-left));
+ color:#f4f9ff;background:radial-gradient(ellipse at 50% 18%,#193a57 0%,#091626 48%,#030811 100%);
+ text-align:center;overscroll-behavior:contain
+}
+#landscapeGate[hidden]{display:none}
+.landscape-card{width:min(100%,430px);display:flex;flex-direction:column;align-items:center;gap:13px}
+.landscape-device{
+ position:relative;width:88px;height:56px;border:3px solid #a9d8ef;border-radius:11px;
+ background:linear-gradient(145deg,#244761,#0b1a2a);box-shadow:0 0 32px #55c7ff30,inset 0 0 18px #75cfff18
+}
+.landscape-device:before{content:"";position:absolute;left:7px;right:7px;top:5px;bottom:5px;border:1px solid #9bdcff73;border-radius:4px}
+.landscape-device:after{content:"";position:absolute;right:3px;top:50%;width:3px;height:12px;border-radius:3px;background:#bde9ff;transform:translateY(-50%)}
+.landscape-device i{position:absolute;left:-19px;top:50%;width:17px;height:17px;border-left:2px solid var(--gold);border-bottom:2px solid var(--gold);transform:translateY(-50%) rotate(45deg)}
+.landscape-kicker{margin:8px 0 0;color:var(--gold);font:600 11px Type,Arial,sans-serif;letter-spacing:.2em}
+#landscapeGate h1{width:auto;margin:0;filter:none;font:800 clamp(28px,7vw,42px)/1.04 Display,Impact,sans-serif;letter-spacing:.015em;text-transform:uppercase}
+.landscape-copy{max-width:34ch;margin:0;color:#c3d7e9;font:500 15px/1.5 Type,Arial,sans-serif}
+#landscapeEnter{
+ min-height:50px;width:min(100%,330px);margin-top:6px;padding:0 20px;border:1px solid #ffdb91;
+ border-radius:9px;color:#1a160e;background:linear-gradient(110deg,#ffe0a0,#ffb944 70%,#ff9639);
+ box-shadow:0 8px 28px #ffad3940,inset 0 1px #fff8;font:800 16px/1 Display,Impact,sans-serif;
+ letter-spacing:.045em;text-transform:uppercase
+}
+#landscapeEnter:disabled{opacity:.7;cursor:progress}
+#landscapeGate small{max-width:38ch;color:#91a9bf;font:500 12px/1.45 Type,Arial,sans-serif}
+@media(prefers-reduced-motion:reduce){#landscapeGate *{animation:none!important;transition:none!important}}
